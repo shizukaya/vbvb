@@ -227,18 +227,10 @@ Form = "ui.json"                ' 代入構文もサポート
 
 | コントロール `Type` | 主なJSON指定項目・スクリプト操作可能プロパティ |
 | --- | --- |
-| **フォーム共通** | `Text`（タイトル）, `Size`（`"幅, 高さ"`）, `BackColor`
-
- |
-| **`Label`** | `Text`, `Location`（`"X, Y"`）, `Size`（省略時 `AutoSize = True`）, `FontSize`, `ForeColor`, `BackColor`, `Visible`
-
- |
-| **`TextBox`** | `Text`, `Location`, `Size`, `Multiline`（`True`/`False`）, `WordWrap`, `ScrollBars`（`None`/`Horizontal`/`Vertical`/`Both`）, `FontSize`, `ForeColor`, `BackColor`, `Visible`
-
- |
-| **`Button`** | `Text`, `Location`, `Size`, `Sub`（クリック時に呼び出す `Sub` 名）, `FontSize`, `ForeColor`, `BackColor`, `Visible`
-
- |
+| **フォーム共通** | `Text`（タイトル）, `Size`（`"幅, 高さ"`）, `BackColor` |
+| **`Label`** | `Text`, `Location`（`"X, Y"`）, `Size`（省略時 `AutoSize = True`）, `FontSize`, `ForeColor`, `BackColor`, `Visible` |
+| **`TextBox`** | `Text`, `Location`, `Size`, `Multiline`（`True`/`False`）, `WordWrap`, `ScrollBars`（`None`/`Horizontal`/`Vertical`/`Both`）, `FontSize`, `ForeColor`, `BackColor`, `Visible` |
+| **`Button`** | `Text`, `Location`, `Size`, `Sub`（クリック時に呼び出す `Sub` 名）, `FontSize`, `ForeColor`, `BackColor`, `Visible` |
 
 * **色指定 (`ForeColor` / `BackColor`) の形式**:
 * 16進数: `"#RRGGBB"`, `"#AARRGGBB"`, `"0xRRGGBB"`
@@ -266,12 +258,8 @@ Form = "ui.json"                ' 代入構文もサポート
 
 | 指定値（数値 / 文字列） | 動作 |
 | --- | --- |
-| `0` / `"ExitPopup"` | ポップアップでエラーを表示し、プログラムを終了（既定値）
-
- |
-| `1` / `"ExitSilent"` | ポップアップを表示せず、プログラムを終了
-
- |
+| `0` / `"ExitPopup"` | ポップアップでエラーを表示し、プログラムを終了（既定値） |
+| `1` / `"ExitSilent"` | ポップアップを表示せず、プログラムを終了 |
 | `2` / `"ContinuePopup"` | ポップアップ表示後、`LastError` / `LastErrorLine` に記録して次の行へ続行 |
 | `3` / `"ContinueSilent"` | ポップアップを表示せず、`LastError` / `LastErrorLine` に記録して次の行へ続行 |
 
@@ -295,15 +283,9 @@ End If
 
 | 関数 | 引数 | 戻り値・説明 |
 | --- | --- | --- |
-| `MsgBox(msg, [title])` | メッセージ, タイトル(省略可) | メッセージボックスを表示し、押下ボタン文字列（`"OK"`）を返す。
-
- |
-| `Sleep(ms)` | 待機時間（ミリ秒） | UIの応答を保ちながら指定ミリ秒待機し、`True` を返す。
-
- |
-| `Process(path, [args])` | 実行ファイルパス, 引数(省略可) | 外部プログラムを起動し、`True` を返す（相対パスはスクリプト基準）。
-
- |
+| `MsgBox(msg, [title])` | メッセージ, タイトル(省略可) | メッセージボックスを表示し、押下ボタン文字列（`"OK"`）を返す。 |
+| `Sleep(ms)` | 待機時間（ミリ秒） | UIの応答を保ちながら指定ミリ秒待機し、`True` を返す。 |
+| `Process(path, [args])` | 実行ファイルパス, 引数(省略可) | 外部プログラムを起動し、`True` を返す（相対パスはスクリプト基準）。 |
 | `Rand(min, max)` | 最小整数, 最大整数 | `min` 以上 `max` 以下のランダムな整数を返す。 |
 | `DateTime()` | なし | 現在日時を `"yyyy/MM/dd HH:mm:ss"` 形式の文字列で返す。 |
 
@@ -311,33 +293,15 @@ End If
 
 | 関数 | 引数 | 戻り値・説明 |
 | --- | --- | --- |
-| `CInt(value)` | 数値または数値文字列 | 四捨五入して整数（`Int32`）に変換する。
-
- |
-| `CDbl(value)` | 数値または数値文字列 | 倍精度浮動小数点数（`Double`）に変換する。
-
- |
-| `CStr(value)` | 任意の値 | 文字列に変換する（`Nothing` は `""`）。
-
- |
-| `Val(value)` | 文字列または数値 | 文字列先頭の数値部分を抽出して `Double` で返す（変換不可時は `0`）。
-
- |
-| `Len(str)` | 文字列 | 文字数を返す。
-
- |
-| `Mid(str, start, [len])` | 文字列, 開始位置(1始まり), 文字数(省略可) | 部分文字列を切り出して返す。
-
- |
-| `InStr(str, find)` | 対象文字列, 検索文字列 | `find` が最初に現れる位置（1始まり）を返す。見つからない場合は `0`。
-
- |
-| `CHR(code)` | Unicodeコードポイント | 文字コードに対応する1文字（サロゲートペア対応）を返す。
-
- |
-| `ASC(str)` | 文字列 | 先頭文字のUnicodeコードポイントを返す（空文字は `0`）。
-
- |
+| `CInt(value)` | 数値または数値文字列 | 四捨五入して整数（`Int32`）に変換する。 |
+| `CDbl(value)` | 数値または数値文字列 | 倍精度浮動小数点数（`Double`）に変換する。 |
+| `CStr(value)` | 任意の値 | 文字列に変換する（`Nothing` は `""`）。 |
+| `Val(value)` | 文字列または数値 | 文字列先頭の数値部分を抽出して `Double` で返す（変換不可時は `0`）。 |
+| `Len(str)` | 文字列 | 文字数を返す。 |
+| `Mid(str, start, [len])` | 文字列, 開始位置(1始まり), 文字数(省略可) | 部分文字列を切り出して返す。 |
+| `InStr(str, find)` | 対象文字列, 検索文字列 | `find` が最初に現れる位置（1始まり）を返す。見つからない場合は `0`。 |
+| `CHR(code)` | Unicodeコードポイント | 文字コードに対応する1文字（サロゲートペア対応）を返す。 |
+| `ASC(str)` | 文字列 | 先頭文字のUnicodeコードポイントを返す（空文字は `0`）。 |
 
 #### ファイル入出力（テキスト / バイナリ）
 
@@ -345,42 +309,20 @@ End If
 
 | 関数 | 引数 | 戻り値・説明 |
 | --- | --- | --- |
-| `Exist(path)` | ファイルパス | ファイルが存在すれば `True`、存在しなければ `False` を返す。
-
- |
-| `Encode(name)` | 文字コード名 | テキスト読み書きの文字コードを設定する（既定は BOMなし `UTF-8`）。指定例: `"UTF8"`, `"UTF8BOM"`, `"SJIS"`, `"UTF16"`, `"ASCII"`。
-
- |
-| `ReadText(path)` | ファイルパス | 現在のエンコードでテキストファイル全体を読み込み文字列で返す。
-
- |
-| `WriteText(path, text)` | ファイルパス, 文字列 | テキストファイルへ上書き保存し、`True` を返す。
-
- |
-| `AppendText(path, text)` | ファイルパス, 文字列 | テキストファイルの末尾へ追記し、`True` を返す。
-
- |
-| `ReadByte(path)` | ファイルパス | バイナリファイルを読み込み、`0` 始まりの整数配列（各要素 `0`～`255`）で返す。
-
- |
-| `WriteByte(path, array)` | ファイルパス, 配列変数 | `0`～`255` の整数配列をバイナリファイルへ書き出し、`True` を返す。
-
- |
+| `Exist(path)` | ファイルパス | ファイルが存在すれば `True`、存在しなければ `False` を返す。 |
+| `Encode(name)` | 文字コード名 | テキスト読み書きの文字コードを設定する（既定は BOMなし `UTF-8`）。指定例: `"UTF8"`, `"UTF8BOM"`, `"SJIS"`, `"UTF16"`, `"ASCII"`。 |
+| `ReadText(path)` | ファイルパス | 現在のエンコードでテキストファイル全体を読み込み文字列で返す。 |
+| `WriteText(path, text)` | ファイルパス, 文字列 | テキストファイルへ上書き保存し、`True` を返す。 |
+| `AppendText(path, text)` | ファイルパス, 文字列 | テキストファイルの末尾へ追記し、`True` を返す。 |
+| `ReadByte(path)` | ファイルパス | バイナリファイルを読み込み、`0` 始まりの整数配列（各要素 `0`～`255`）で返す。 |
+| `WriteByte(path, array)` | ファイルパス, 配列変数 | `0`～`255` の整数配列をバイナリファイルへ書き出し、`True` を返す。 |
 
 #### 配列・エラー操作
 
 | 関数 | 引数 | 戻り値・説明 |
 | --- | --- | --- |
-| `LBound(array)` | 配列変数 | 配列の下限インデックスを返す。
-
- |
-| `UBound(array)` | 配列変数 | 配列の上限インデックスを返す。
-
- |
-| `ErrorMode(mode)` | モード番号または名称 | エラー制御モードを変更し、設定後のモード名を返す。
-
- |
-| `ErrorVar(varName)` | 変数名文字列 | エラーメッセージ格納先の変数名（既定 `"LastError"`）を変更する。
-
- |
+| `LBound(array)` | 配列変数 | 配列の下限インデックスを返す。 |
+| `UBound(array)` | 配列変数 | 配列の上限インデックスを返す。 |
+| `ErrorMode(mode)` | モード番号または名称 | エラー制御モードを変更し、設定後のモード名を返す。 |
+| `ErrorVar(varName)` | 変数名文字列 | エラーメッセージ格納先の変数名（既定 `"LastError"`）を変更する。 |
 | `ClearError()` | なし | エラーメッセージ変数（`LastError`）を `""` に、行番号変数（`LastErrorLine`）を `0` にリセットする。 |
